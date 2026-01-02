@@ -1,0 +1,10 @@
+fn main() -> Result<(), Box<dyn std::error::Error>>{
+    let num: u8 = std::io::stdin().read_line(&mut String::new())?.try_into().unwrap();
+    let shift: u8 = std::io::stdin().read_line(&mut String::new())?.try_into().unwrap();
+    println!("number: {},  shift: {}, result: {}", num, shift, left_shift(num, shift));
+    Ok(())
+}
+
+fn left_shift(num: u8, shift: u8) -> u8 {
+    num << shift
+}
